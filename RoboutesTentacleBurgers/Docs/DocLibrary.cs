@@ -1274,6 +1274,19 @@ D("-", "a single Post Process Volume utility (box or sphere with priority and bl
   D("-", "Tile map optimizations"),
   D("-", "Open World Instancing"),
                 D("-", "Landscape/Vertex Optimization/Skirt toggle/flat/smooth shading/shadow distance LOD"),
+            D("-", " Aesthetic Quality Control Phase 3: Texture quality, anisotropic filtering, depth of field, motion blur, sharpening, exposure, reflection quality, lighting quality. "),
+              D("-", "film grain filter effects, camera sun effect"),
+
+
+
+D("-", " Aesthetic Quality Control Phase 2: Game FX Options in Scene Hierarchy, distance fade, field of view (FOV), render distance, view distance, level of detail (LOD), occlusion culling, frustum culling, dynamic resolution, draw distance, object distance fade culling, Landscape frustrum culling"),
+
+
+
+
+D("-", " Aesthetic Quality Control Phase 1: Overlay Filter FX In scene hierarchy, film grain filter effects, camera sun glare effect, noise, base color, vignette, chromatic aberration, color grading, sepia filter, grayscale filter, night vision filter, infrared filter,blur filter, distortion filter,"),
+
+D("-", "HDR Toggles"),
         ]),
         new("Active Core", "🔥",
         [
@@ -1281,11 +1294,16 @@ D("-", "a single Post Process Volume utility (box or sphere with priority and bl
 
 
 
-  T("-", "film grain filter effects, camera sun effect"),
-
-
+      T("", "Base 3D Game Demo Setup"),
 
   T("18", "Player controls editor"),
+               T("-", "HUD Creation"),
+ T("-", "Advanced Chaos"),
+
+     T("-", "Grand Master object roles"),
+
+
+T("-", " Aesthetic Quality Control Phase 4: shadow quality, shadow distance, shadow cascades, shadow bias and shadow properties i missed."),
 
 
     T("-", "Program loader"),
@@ -1296,15 +1314,8 @@ D("-", "a single Post Process Volume utility (box or sphere with priority and bl
   T("-", "AutoCAD mesh integration, .step import"),
          T("13.D", "CAD-style annotation tools on top of the blueprint grid"),
 
-
-
-      T("", "Base 3D Game Demo Setup"),
-
-               T("-", "HUD Creation"),
- T("-", "Advanced Chaos"),
-    T("-", "Expert primitives"),
-     T("-", "Grand Master object roles"),
            T("", "MetaHuman Phase 3: Metahuman Polish"),
+ T("-", "Expert primitives"),
 
 
 
