@@ -1276,99 +1276,100 @@ D("-", "a single Post Process Volume utility (box or sphere with priority and bl
                 D("-", "Landscape/Vertex Optimization/Skirt toggle/flat/smooth shading/shadow distance LOD"),
             D("-", " Aesthetic Quality Control Phase 3: Texture quality, anisotropic filtering, depth of field, motion blur, sharpening, exposure, reflection quality, lighting quality. "),
               D("-", "film grain filter effects, camera sun effect"),
-
-
-
 D("-", " Aesthetic Quality Control Phase 2: Game FX Options in Scene Hierarchy, distance fade, field of view (FOV), render distance, view distance, level of detail (LOD), occlusion culling, frustum culling, dynamic resolution, draw distance, object distance fade culling, Landscape frustrum culling"),
-
-
-
-
 D("-", " Aesthetic Quality Control Phase 1: Overlay Filter FX In scene hierarchy, film grain filter effects, camera sun glare effect, noise, base color, vignette, chromatic aberration, color grading, sepia filter, grayscale filter, night vision filter, infrared filter,blur filter, distortion filter,"),
-
 D("-", "HDR Toggles"),
+            D("-", "Grid Refresh For Scene Heir"),
+D("-", "Renaming Of Scene Hierarchy Parameters, Volumetric Fog Lighting"),
+D("-", "msaa added to Shader cache Compiler, various small restoration"),
+D("-", "camera culling params"),
+D("-", "Foliage lighting, translucent blended dropdown"),
+D("-", "Program loader"),
+            D("-", " Aesthetic Quality Control Phase 4: shadow quality, shadow distance, shadow cascades, shadow bias and shadow properties i missed."),
+
+
         ]),
         new("Active Core", "🔥",
         [
 
 
 
+ T("18", "Player controls editor/Keybinds menu"),
 
-      T("", "Base 3D Game Demo Setup"),
-
-  T("18", "Player controls editor"),
-               T("-", "HUD Creation"),
- T("-", "Advanced Chaos"),
-
-     T("-", "Grand Master object roles"),
-
-
-T("-", " Aesthetic Quality Control Phase 4: shadow quality, shadow distance, shadow cascades, shadow bias and shadow properties i missed."),
-
-
-    T("-", "Program loader"),
 
        T("27", "Editor upgrade to quaternion camera"),
-            T("-", "All camera types and features"),
+            T("-", "All camera types and features ,add viewport tools to other camera viewports, hide show vp tools"),
 
-  T("-", "AutoCAD mesh integration, .step import"),
-         T("13.D", "CAD-style annotation tools on top of the blueprint grid"),
 
-           T("", "MetaHuman Phase 3: Metahuman Polish"),
+
+      T("", "Base 3D Game Demo Setup"),
+               T("-", "HUD Creation"),
+ T("-", "Advanced Chaos"),
+     T("-", "Grand Master object roles"),
  T("-", "Expert primitives"),
+  T("", "MetaHuman Phase 3: Metahuman Polish"),
 
 
 
         ]),
         new("Active Replicant Core", "🧪",
         [
-                 
+
+T("-", " Aesthetic Quality Control Phase 5: Player: heat haze filter, Cold, Blood, underwater filter, night vision filter, infrared filter. "),
+
+T("-", " Aesthetic Quality Control Phase 6: vegetation density, grass density, foliage fade. "),
+
+
+T("-", "Tile map/Shadows,Phase 5: 2D Tile Map Editor,Per tile Roles But limited, Static, Breakable, Water,"),
                      T("-", "?????????????????"),
      
          
 
         ]),
-        new("Active SubCore", "🛰️",
-        [       
-            T("-", "Base engine for use without package installer for download"),
-            T("-", "Install Shield Wizard / packaged install for download"),
-            T("-", "Install wizard setup for standalone game"),
-            T("-", "Program launcher"),
-            T("-", "Download patcher"),           
-            T("27", "Editor upgrade to quaternion camera"),            
-            T("-", "Antialiasing SMAA / FXAA/ Render polish"),
-            T("-", "Co-op multiplayer"),
-            T("-", "Online multiplayer"),
-        
-        ]),
-        new("Debug / Errors", "🐞",
-        [
-          
-            T("Err", "AnyCPU cannot find DLL in Debug"),        
+   new("Active SubCore", "🛰️",
+    [
+    T("-", "AutoCAD mesh integration, .step import"),
+        T("13.D", "CAD-style annotation tools on top of the blueprint grid"),
 
-        ]),
-        new("Publish / Release", "📡",
-        [
-            T("-", "Blazor WASM interactive docs"),
-            T("-", "Live updates"),
-            T("-", "RHI Vulkan backend"),
-        ]),
-        new("Pending", "🌌",
-        [             
-            T("-", "Blueprint material editor"),
-            T("-", "Bone hierarchy editor"),
-            T("-", "Full mesh editor: sculpting, animation, texture painting"),
-            T("-", "Multiple RHI backends mods"),
-            T("-", "Interactive Blazor WASM Ghost UI documentation / download / store / mod / updates"),
-            T("-", "Live download patcher from the Blazor UI (store lives inside the app UI)"),
-            T("-", "Easy mod download library from the Blazor UI dashboard"),
-            T("-", "To be added, experimental"),
-        ]),
-        new("Wildcard", "❓",
-        [
-            T("-", "Vertical Sync?"),
-            T("26", "Mario dance"),
-            T("-", "Levels 1-2 to 8-4, swimming, springs"),
-        ]),
+        T("-", "Blueprint material editor"),
+        T("-", "Bone hierarchy editor"),
+        T("-", "Full mesh editor: sculpting, animation, texture painting"),
+
+    T("-", "Program launcher bar"),
+        T("-", "Base engine for use without package installer for download"),
+        T("-", "Install Shield Wizard / packaged install for download"),
+        T("-", "Install wizard setup for standalone game"),
+        T("-", "Download patcher"),
+
+        T("-", "Co-op multiplayer"),
+        T("-", "Online multiplayer"),
+
+    ]),
+    new("Debug / Errors", "🐞",
+    [
+
+        T("Err", "AnyCPU cannot find DLL in Debug"),
+
+    ]),
+    new("Publish / Release", "📡",
+    [
+        T("-", "???"),
+       
+    ]),
+    new("Pending", "🌌",
+    [
+        T("-", "RHI Vulkan backend"),
+        T("-", "Multiple RHI backends mods"),
+        T("-", "Interactive Blazor WASM Ghost UI documentation / download / store / mod / updates"),
+        T("-", "Live download patcher from the Blazor UI (store lives inside the app UI)"),
+        T("-", "Easy mod download library from the Blazor UI dashboard"),
+        T("-", "To be added, experimental"),
+    ]),
+    new("Wildcard", "❓",
+    [
+        T("-", "?????"),
+    ]),
+
+
     ];
 }
