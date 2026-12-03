@@ -498,7 +498,13 @@ namespace SpectralXGLX.SpectralXComponent
             _uploadedMeshes.Remove("SkySphere");
             _uploadedTextures.Remove("SkySphere"); 
             _foliageGroups.Clear();
+            if (SceneID.IsBWPScene(ActiveScene) || SceneID.IsBWPScene(sceneId))
+                ResetBWPSceneState();      // still sees the old scene
 
+            _sunLight = null;              // demo scene currently inherits the last sun
+            _activeLightsCache.Clear();
+            _lightsDirty = true;
+            _lastLightCount = -1;
             ActiveScene = sceneId;
 
             if (sceneId == SceneID.SpectralXTown)
@@ -539,7 +545,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene1)
             {
-                ResetBWPSceneState();
+               // ResetBWPSceneState();
                 Scene4.Clear();
                 InitScene4();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -553,7 +559,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene2)
             {
-                ResetBWPSceneState();
+               // ResetBWPSceneState();
                 Scene5.Clear();
                 InitScene5();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -567,7 +573,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene3)
             {
-                ResetBWPSceneState();
+              //  ResetBWPSceneState();
                 Scene6.Clear();
                 InitScene6();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -581,7 +587,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene4)
             {
-                ResetBWPSceneState();
+              //  ResetBWPSceneState();
                 Scene7.Clear();
                 InitScene7();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -595,7 +601,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene5)
             {
-                ResetBWPSceneState();
+              //  ResetBWPSceneState();
                 Scene8.Clear();
                 InitScene8();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -609,7 +615,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene6)
             {
-                ResetBWPSceneState();
+              //  ResetBWPSceneState();
                 Scene9.Clear();
                 InitScene9();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -623,7 +629,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene7)
             {
-                ResetBWPSceneState();
+               // ResetBWPSceneState();
                 Scene10.Clear();
                 InitScene10();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -637,7 +643,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene8)
             {
-                ResetBWPSceneState();
+              //  ResetBWPSceneState();
                 Scene11.Clear();
                 InitScene11();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -651,7 +657,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene9)
             {
-                ResetBWPSceneState();
+              //  ResetBWPSceneState();
                 Scene12.Clear();
                 InitScene12();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -665,7 +671,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene10)
             {
-                ResetBWPSceneState();
+              //  ResetBWPSceneState();
                 Scene13.Clear();
                 InitScene13();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -679,7 +685,7 @@ namespace SpectralXGLX.SpectralXComponent
             }
             else if (sceneId == SceneID.BWPScene11)
             {
-                ResetBWPSceneState();
+              //  ResetBWPSceneState();
                 Scene14.Clear();
                 InitScene14();
                 Camera.Position = _pendingSpawnPos.HasValue
@@ -1772,7 +1778,7 @@ namespace SpectralXGLX.SpectralXComponent
                 {
                     MeshId = meshBufferKey,
                     Mvp = mvp.M,
-                    Model = mesh.TransformDirty ? model.M : null,
+                    Model = model.M,   // was: mesh.TransformDirty ? model.M : null
                     Upload = upload,
                     R = mesh.Color.X,
                     G = mesh.Color.Y,

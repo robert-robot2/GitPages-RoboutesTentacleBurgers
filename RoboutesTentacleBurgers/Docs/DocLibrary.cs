@@ -1286,7 +1286,15 @@ D("-", "camera culling params"),
 D("-", "Foliage lighting, translucent blended dropdown"),
 D("-", "Program loader"),
             D("-", " Aesthetic Quality Control Phase 4: shadow quality, shadow distance, shadow cascades, shadow bias and shadow properties i missed."),
+             D("-", "sun moon cull, stars cull"),
+ D("-", "Single-pass terrain."),
 
+
+ D("-", "Profiler Update Phase 1"),
+
+ D("-", "Tone map optimizations adjustments to get higher fps"),
+ D("-", "Enhance Quality settings "),
+             T("18", "Player controls editor/Keybinds menu"),
 
         ]),
         new("Active Core", "🔥",
@@ -1294,7 +1302,7 @@ D("-", "Program loader"),
 
 
 
- T("18", "Player controls editor/Keybinds menu"),
+ T("18.A", "GamePad Keybinds menu"),
 
 
        T("27", "Editor upgrade to quaternion camera"),

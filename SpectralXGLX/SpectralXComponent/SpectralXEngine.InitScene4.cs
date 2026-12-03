@@ -33,7 +33,7 @@ namespace SpectralXGLX.SpectralXComponent
             // the third point light is not casting on landscape, second is not casting correct color onto landscape
 
             // ── Scene 4 Lighting ────────────────────────────────────────────────────────
-
+            /*
             // White point light
             var scene4PointL1 = new SpectralXLight(
                 position: new Vector3(0, 0, 2),
@@ -60,9 +60,9 @@ namespace SpectralXGLX.SpectralXComponent
                 range: 8f);
             scene4PointL3.CastsShadows = false;
             Scene4.AddLight(scene4PointL3);
-
+            */
          
-          
+          /*
             // ── Scene 4 Light Gizmos ─────────────────────────────────────────────────────
 
             // White point L1
@@ -147,7 +147,7 @@ namespace SpectralXGLX.SpectralXComponent
             scene4L3Aura.ReceivesShadow = false;
             scene4L3Aura.EmissiveIntensity = 0.8f;
             Scene4.AddMesh(scene4L3Aura);
-
+          */
 
 
 
@@ -225,9 +225,9 @@ namespace SpectralXGLX.SpectralXComponent
             TileMap.ParallaxScaleValues = new[] { 0.02f, 0.02f, 0.02f, 0.02f, 0.02f, 0.02f };
             TileMap.Init();
             _tileMapTexturesUploaded = false;
-            _tilePBRUploaded = false;   
-            _ = LoadLandscape();
-
+            _tilePBRUploaded = false;
+            // _ = LoadLandscape();
+            TileMap.LoadDefault();
             // ── Camera ───────────────────────────────────────────
             Camera.Position = new   CustomVec3(0, -10, 4);
 
@@ -719,7 +719,7 @@ namespace SpectralXGLX.SpectralXComponent
         public void DespawnCat(SpectralXCat cat)
         {
             if (cat.EnemyMesh != null)
-                Scene4.RemoveMesh(cat.EnemyMesh);
+                GetActiveScene().RemoveMesh(cat.EnemyMesh);
         }
 
         private int _townSlutSpawnCounter = 0;
@@ -745,7 +745,7 @@ namespace SpectralXGLX.SpectralXComponent
         public void DespawnTownSlut(SpectralXTownSlut townSlut)
         {
             if (townSlut.EnemyMesh != null)
-                Scene4.RemoveMesh(townSlut.EnemyMesh);
+                GetActiveScene().RemoveMesh(townSlut.EnemyMesh);
         }
 
 

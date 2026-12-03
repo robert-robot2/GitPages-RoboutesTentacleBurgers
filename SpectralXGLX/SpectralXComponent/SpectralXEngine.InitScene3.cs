@@ -852,7 +852,7 @@ namespace SpectralXGLX.SpectralXComponent
             */
             Camera.Position = new CustomVec3(0, -10, 4);
 
-
+        
 
         }
 

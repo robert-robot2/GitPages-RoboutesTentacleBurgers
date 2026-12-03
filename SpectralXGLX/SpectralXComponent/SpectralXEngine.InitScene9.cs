@@ -26,7 +26,7 @@ namespace SpectralXGLX.SpectralXComponent
         { WeatherParticleType.Cloud,     new ParticleVolume(-64f, 64f, -64f, 64f, 10f, 30f) },
         { WeatherParticleType.Lightning, new ParticleVolume(-64f, 64f, -64f, 64f,  0f, 30f) },
     });
-
+            /*
             // ── Lighting ─────────────────────────────────────────
             var light1 = new SpectralXLight(
                 position: new Vector3(0, 0, 2),
@@ -51,7 +51,7 @@ namespace SpectralXGLX.SpectralXComponent
                 range: 8f);
             light3.CastsShadows = false;
             Scene9.AddLight(light3);
-
+            */
             // ── Skysphere ─────────────────────────────────────────
             var skySphere3 = CreateGizmoFrom("SkySphere", "FBXCube");
             skySphere3.Name = "SkySphere";

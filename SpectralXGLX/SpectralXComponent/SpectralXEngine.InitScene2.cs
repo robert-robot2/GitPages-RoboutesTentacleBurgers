@@ -1032,8 +1032,11 @@ namespace SpectralXGLX.SpectralXComponent
 
 
 
-        }
+            // Scene 2 light cap test scene 4 still wont showlights correctly on tile map
+            foreach (var l in Scene2.Lights) l.Enabled = false;
 
+
+        }
 
 
 

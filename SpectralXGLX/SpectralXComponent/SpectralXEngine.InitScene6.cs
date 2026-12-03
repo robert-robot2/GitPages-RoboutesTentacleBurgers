@@ -30,7 +30,7 @@ namespace SpectralXGLX.SpectralXComponent
     });
 
             // the third point light is not casting on landscape, second is not casting correct color onto landscape
-
+            /*
             // ── Lighting ─────────────────────────────────────────
             var light1 = new SpectralXLight(
                 position: new Vector3(0, 0, 2),
@@ -56,7 +56,7 @@ namespace SpectralXGLX.SpectralXComponent
                 range: 8f);
             light3.CastsShadows = false;
             Scene6.AddLight(light3);
-
+            */
 
             // ── Skysphere ────────────────────────────────────────────────────────
             var skySphere3 = CreateGizmoFrom("SkySphere", "FBXCube");

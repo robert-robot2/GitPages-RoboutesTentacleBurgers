@@ -23,7 +23,7 @@
             });
 
             // ── Scene 5 Lighting ────────────────────────────────────────────────────────
-
+            /*
             // White point light
             var scene5PointL1 = new SpectralXLight(
                 position: new Vector3(0, 0, 2),
@@ -32,7 +32,7 @@
                 range: 8f);
             scene5PointL1.CastsShadows = false;
             Scene5.AddLight(scene5PointL1);
-
+            */
             // Blue point light
             var scene5PointL2 = new SpectralXLight(
                 position: new Vector3(-5, 5, 4),
@@ -52,7 +52,7 @@
             Scene5.AddLight(scene5PointL3);
 
            
-
+            /*
             // ── Scene 5 Light Gizmos ─────────────────────────────────────────────────────
 
             // White point L1
@@ -137,6 +137,8 @@
             scene5L3Aura.ReceivesShadow = false;
             scene5L3Aura.EmissiveIntensity = 0.8f;
             Scene5.AddMesh(scene5L3Aura);
+            */
+
 
             // ── Skysphere ────────────────────────────────────────────────────────
             var skySphere5 = CreateGizmoFrom("SkySphere", "FBXCube");
@@ -150,6 +152,8 @@
             skySphere5.MaterialTextures.Add("/iAssets/StarsCubeMap015.png");
             skySphere5.Rotation = new Vector3(0f, 0f, 0f);
             Scene5.AddMesh(skySphere5);
+            
+
 
             // ── Sun Directional Light ────────────────────────────────────────────
             _sunLight = new SpectralXLight(

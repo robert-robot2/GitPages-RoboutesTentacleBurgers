@@ -111,7 +111,7 @@ namespace SpectralXGLX.SpectralXComponent
         {
     "/iAssets/DirtTile002.png",
     "/iAssets/RockTile002.png",
-    "/iAssets/GrassTile011.png",
+    "/iAssets/GrassTile010.png",
     "/iAssets/SnowTile012.png",
     "/iAssets/WaterTile002.png",
     "/iAssets/IceTile002.png",

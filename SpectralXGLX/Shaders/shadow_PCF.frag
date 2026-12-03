@@ -70,7 +70,11 @@ vec4 getLightVPPos(int index, vec4 worldPos) {
     return vec4(0.0);
 }
 
+uniform int uShadowMask;
+
 float shadowFactor(int lightIndex, vec3 normal, vec3 lightDir) {
+    if (lightIndex >= MAX_SHADOW_LIGHTS) return 1.0;
+    if ((uShadowMask & (1 << lightIndex)) == 0) return 1.0;
     vec3 toLight = uLightPos[lightIndex] - vWorldPos;
     if (dot(toLight, toLight) < 2.0) return 1.0;
 

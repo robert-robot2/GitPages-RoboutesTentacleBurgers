@@ -1791,7 +1791,7 @@ void main() {
     splatUV      = clamp(splatUV, 0.0, 1.0);
 
     vec4 albedo  = sampleTileColor(splatUV, norm);
-
+  //  albedo = vec4(1.0);          // DEBUG: white ground
 
 
     // Lighting — unchanged from your original
@@ -1801,7 +1801,9 @@ void main() {
     vec3 lightDir = normalize(-uSunDir);
     float diff    = max(dot(norm, lightDir), 0.0);
     float shadow  = tileShadowFactor(0, vWorldPos, norm, lightDir);
-    vec3 lighting = uAmbient + uSunColor * uSunIntensity * diff * shadow;
+  // replace:  vec3 lighting = uAmbient + uSunColor * uSunIntensity * diff * shadow;
+vec3 baseLight  = uAmbient + uSunColor * uSunIntensity * diff * shadow;
+vec3 pointLight = vec3(0.0);
 
     for (int i = 0; i < TILE_MAX_LIGHTS; i++) {
         if (i >= uTileLightCount) break;
@@ -1856,10 +1858,12 @@ void main() {
             pointShadow = tileShadowFactor(uTileLightShadowSlot[i], vWorldPos, norm, toLightDir);
         }
 
-        lighting += uTileLightColor[i] * uTileLightIntensity[i] * tileDiff * attenuation * pointShadow;
+       // lighting += uTileLightColor[i] * uTileLightIntensity[i] * tileDiff * attenuation * pointShadow;
+
+pointLight += uTileLightColor[i] * uTileLightIntensity[i] * tileDiff * attenuation * pointShadow;
     }
 
-    lighting = clamp(lighting, 0.0, 2.0);
+   // lighting = clamp(lighting, 0.0, 2.0);
 
     float brushDist = length(vWorldPos.xy - uBrushPos);
     float ringInner = uBrushRadius - 0.15;
@@ -1867,7 +1871,13 @@ void main() {
     float ring      = smoothstep(ringInner - 0.1, ringInner, brushDist) *
                       (1.0 - smoothstep(ringOuter, ringOuter + 0.1, brushDist));
     vec3 ringColor  = vec3(1.0, 1.0, 0.3);
-    vec3 litAlbedo  = albedo.rgb * lighting;
+baseLight  = clamp(baseLight,  0.0, 2.0);
+pointLight = clamp(pointLight, 0.0, 2.0);
+
+float luma = dot(albedo.rgb, vec3(0.299, 0.587, 0.114));
+vec3 pointAlbedo = mix(albedo.rgb, vec3(luma), 0.5);   // 0 = old behaviour, 1 = fully grey ground
+
+vec3 litAlbedo = albedo.rgb * baseLight + pointAlbedo * pointLight;
     fragColor = vec4(mix(litAlbedo, ringColor, ring * uBrushActive * 0.85), albedo.a);
 }
 `;
@@ -2611,6 +2621,7 @@ void main() {
                 uvOffset: _gl.getUniformLocation(p, "uUVOffset"),
                 uvScale: _gl.getUniformLocation(p, "uUVScale"),
                 ambient: _gl.getUniformLocation(p, "uAmbient"),
+                shadowMask: _gl.getUniformLocation(p, "uShadowMask"),
                 lightPos: [],
                 lightColor: [],
                 lightDir: [],
@@ -3317,7 +3328,7 @@ void main() {
                     }
 
                     if (_tileGridVAO && _tileIdxCount > 0 &&
-                        (frame.activeScene === 2 || frame.activeScene === 3)) {
+                        (frame.activeScene === 2 || frame.activeScene === 3 || isBWPScene(frame.activeScene))) {
                         gl.uniformMatrix4fv(_shadowLightMVPLoc, false, lv);
                         gl.uniformMatrix4fv(_shadowModelLoc, false, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
                         gl.uniform1i(_shadowInstancedLoc, 2); // tile map path
@@ -3359,7 +3370,7 @@ void main() {
                       */
 
                     // Foliage shadow — sun slot only (li === 0 assumption matches tile map)
-                    if (li === 0 && (frame.activeScene === 2 || frame.activeScene === 3)) {
+                    if (li === 0 && (frame.activeScene === 2 || frame.activeScene === 3 || isBWPScene(frame.activeScene))) {
                         if (frame.activeScene === 3 && !window._loggedFoliageShadowOnce) {
                             window._loggedFoliageShadowOnce = true;
                             console.log('[DEBUG] lightVP0:', Array.from(lv));
@@ -3517,7 +3528,11 @@ void main() {
             gl.useProgram(_activeProgram);
             gl.uniform3f(_activeLocs.camPos, frame.camX, frame.camY, frame.camZ);
             gl.uniform1i(_activeLocs.lightCount, frame.lightCount);
-
+            // in renderFrame(), after setting lightCount
+            let mask = 0;
+            for (let i = 0; i < Math.min(frame.lightCount, MAX_SHADOW_LIGHTS); i++)
+                if (frame.lightCastsShadows[i]) mask |= 1 << i;
+            gl.uniform1i(_activeLocs.shadowMask, mask);
             for (let li = 0; li < frame.lightCount; li++) {
                 gl.uniform3f(_activeLocs.lightPos[li],
                     frame.lightPositions[li * 3], frame.lightPositions[li * 3 + 1], frame.lightPositions[li * 3 + 2]);
@@ -3531,7 +3546,8 @@ void main() {
                 gl.uniform1f(_activeLocs.lightSpotAngle[li], frame.lightSpotAngles[li]);
             }
 
-            for (let li = 0; li < frame.lightCount; li++) {
+            // replaces the loop header of the shadow render pass
+            for (let li = 0; li < Math.min(frame.lightCount, MAX_SHADOW_LIGHTS); li++) {
                 if (_shadowDepthTexs[li]) {
                     gl.activeTexture(gl.TEXTURE1 + li);
                     gl.bindTexture(gl.TEXTURE_2D, _shadowDepthTexs[li]);
