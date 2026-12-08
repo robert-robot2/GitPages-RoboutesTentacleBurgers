@@ -48,6 +48,8 @@
                         Pick Theme
                     </label>
                     <button class="dots-item" disabled>Settings</button>
+                    <button class="dots-item" @onclick="ToggleLights">🎄 Toggle Lights</button>
+                    <button class="dots-item" @onclick="ToggleTrail">✨ Toggle Mouse Trail</button>
                     <button class="dots-item" disabled>Log Out</button>
                 </div>
             }
@@ -163,6 +165,8 @@
 
 @code {
 
+    private async Task ToggleLights() => await JSRuntime.InvokeAsync<bool>("ChristmasFX.toggleLights");
+    private async Task ToggleTrail() => await JSRuntime.InvokeAsync<bool>("ChristmasFX.toggleTrail");
     private bool drawerOpen = false;
     private void ToggleDrawer() => drawerOpen = !drawerOpen;
     private bool menuOpen = false;
