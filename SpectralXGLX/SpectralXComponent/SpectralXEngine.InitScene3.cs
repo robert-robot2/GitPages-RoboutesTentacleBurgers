@@ -327,21 +327,32 @@ namespace SpectralXGLX.SpectralXComponent
             warningTitle3.GlowPulseMin = 0.01f;
             warningTitle3.GlowPulseMax = 0.06f;
 
-
-
-            // ── Portfolio Header ─────────────────────────────────────────────────────
-            var nameText2 = AddText("Press Four for Webgl Menu",
-                position: new Vector3(-3f, 0f, 5f),
-                fontSize: 0.5f,
-                      fontKey: "Diablo",
-                            color: new Vector4(0.514f, 0.933f, 1f, 1f),  // #83EEFF
-                align: TextAlignment.Center);
+            var nameText2 = AddText("The Frostwolfs Clans Enemies are not the innocent humans, but the evil in the hearts of men",
+          position: new Vector3(-3f, 0f, 5f),
+          fontSize: 0.5f,
+                fontKey: "Diablo",
+                      color: new Vector4(0.514f, 0.933f, 1f, 1f),  // #83EEFF
+          align: TextAlignment.Center);
             nameText2.Rotation = new Vector3(-MathF.PI / 2f, 0f, 0f);
             nameText2.GlowRadius = 0.02f;
             nameText2.GlowStrength = 0.4f;
             nameText2.GlowColor = new Vector4(0f, 0f, 1f, 1f);   // pure blue glow tint
             nameText2.ShadowBlur = 0.04f;
             nameText2.ShadowColor = new Vector4(0f, 0.4f, 1f, 0.3f);
+
+            // ── Portfolio Header ─────────────────────────────────────────────────────
+            var nameText3 = AddText("Press Four for Webgl Menu",
+                position: new Vector3(-3f, 0f, 4f),
+                fontSize: 0.5f,
+                      fontKey: "Diablo",
+                            color: new Vector4(0.514f, 0.933f, 1f, 1f),  // #83EEFF
+                align: TextAlignment.Center);
+            nameText3.Rotation = new Vector3(-MathF.PI / 2f, 0f, 0f);
+            nameText3.GlowRadius = 0.02f;
+            nameText3.GlowStrength = 0.4f;
+            nameText3.GlowColor = new Vector4(0f, 0f, 1f, 1f);   // pure blue glow tint
+            nameText3.ShadowBlur = 0.04f;
+            nameText3.ShadowColor = new Vector4(0f, 0.4f, 1f, 0.3f);
 
 
             var warningTitle6 = AddText("PhotoSensitivity Warning!!!",
