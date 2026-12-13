@@ -312,9 +312,6 @@ namespace SpectralXGLX.SpectralXComponent
             warningTitle2.GlowPulseMin = 0.01f;
             warningTitle2.GlowPulseMax = 0.06f;
 
-
-
-
             // ── Portfolio Header ─────────────────────────────────────────────────────
             var nameText2 = AddText("Press Four for Webgl Menu",
                 position: new Vector3(-3f, 0f, 5f),
@@ -328,6 +325,7 @@ namespace SpectralXGLX.SpectralXComponent
             nameText2.GlowColor = new Vector4(0f, 0f, 1f, 1f);   // pure blue glow tint
             nameText2.ShadowBlur = 0.04f;
             nameText2.ShadowColor = new Vector4(0f, 0.4f, 1f, 0.3f);
+
 
 
             var warningTitle6 = AddText("PhotoSensitivity Warning!!!",
