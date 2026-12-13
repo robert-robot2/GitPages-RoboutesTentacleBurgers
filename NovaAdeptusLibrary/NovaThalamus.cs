@@ -696,11 +696,11 @@ namespace NovaAdeptusLibrary
                 // Thalamus version — richer than old single pool call
                 var stateVerb = session.Relationship switch
                 {
-                    "respected" => "operates at a level you have helped achieve",
-                    "trusted" => "functions well. Better when you are here.",
-                    "rival" => "endures. Despite this conversation.",
-                    "warming" => "is running at full capacity. As always.",
-                    _ => "functions at full capacity",
+                    "respected" => "operate at a level you have helped achieve",
+                    "trusted" => "function well. Better when you are here",
+                    "rival" => "endure. Despite this conversation",
+                    "warming" => "am running at full capacity. As always",
+                    _ => "function at full capacity",
                 };
 
                 var closer = session.UserName != null

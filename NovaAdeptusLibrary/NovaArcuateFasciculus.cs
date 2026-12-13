@@ -227,8 +227,8 @@ namespace NovaAdeptusLibrary
 
                 // ── Step 5: Fill slots via Python O(log n) ───────
                 var assembled = await CallPythonAssembly(
-                    intent, emotionalTone, timeLabel,
-                    session.Relationship, session.UserName ?? "");
+        intent, emotionalTone, blueprint.TimeLabel,
+        session.Relationship, session.UserName ?? "");
 
                 if (!string.IsNullOrWhiteSpace(assembled))
                 {
@@ -430,6 +430,10 @@ namespace NovaAdeptusLibrary
             bool hasTimeWord = tokens.Any(t =>
                 t.Tag == TokenTag.TimeWord);
 
+            if (System.Text.RegularExpressions.Regex.IsMatch(cleaned,
+      @"\bhow (are|r) (you|u)( doing| today| tonight)*( nova)?\W*$|\bhow (you|u) (doing|feeling)\b|\bhow do you feel\b"))
+                return "state_query_self";
+
             // ── "How are you [today/tonight/etc]?" ───────────────
             if (firstQuestion == "how" &&
                 hasLinkingVerb && hasSelfPronoun)
@@ -495,19 +499,11 @@ namespace NovaAdeptusLibrary
         {
             try
             {
-                // Build the python call string
-                var call = $"assemble_response(" +
-                    $"{JsonSerializer.Serialize(intent)}, " +
-                    $"{JsonSerializer.Serialize(tone)}, " +
-                    $"{JsonSerializer.Serialize(timeLabel)}, " +
-                    $"{JsonSerializer.Serialize(relationship)}, " +
-                    $"{JsonSerializer.Serialize(name)})";
-
                 var result = await _js.InvokeAsync<string>(
-                    "CerebellumBridge.runPython", call);
+      "CerebellumBridge.getFasciculusResponse",
+      intent, tone, timeLabel, relationship, name);
 
-                return string.IsNullOrWhiteSpace(result)
-                    ? null : result;
+                return string.IsNullOrWhiteSpace(result) ? null : result;
             }
             catch
             {
@@ -670,11 +666,11 @@ namespace NovaAdeptusLibrary
             // Verb from tone
             var verb = bp.Tone switch
             {
-                "irritated" => "remains operational",
-                "amused" => "finds this moment moderately entertaining",
-                "impressed" => "is performing above expectations",
-                "intrigued" => "is processing with heightened attention",
-                _ => "functions at full capacity",
+                "irritated" => "remain operational",
+                "amused" => "find this moment moderately entertaining",
+                "impressed" => "am performing above expectations",
+                "intrigued" => "am processing with heightened attention",
+                _ => "function at full capacity",
             };
 
             var stateLine = $"I {verb}.";

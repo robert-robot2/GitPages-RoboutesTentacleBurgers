@@ -40,12 +40,11 @@ import random
 # is loaded first in pyodideHelper.js initialize()
 try:
     from NovaWernickeDataCore import (
-        get_domain_flavor,
-        get_lexical_intro,
-        binary_search_range,
-        weighted_pick,
+        get_domain_flavor, get_lexical_intro,
+        binary_search_range, weighted_pick,
     )
 except ImportError:
+    pass  # Pyodide: already loaded globally
     # Pyodide flat namespace — functions available globally
     # This branch handles the case where we're running standalone
     def get_domain_flavor(d):  return "The void has catalogued this."

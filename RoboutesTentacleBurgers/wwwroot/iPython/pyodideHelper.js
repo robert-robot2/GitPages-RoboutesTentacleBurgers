@@ -10,29 +10,29 @@ window.CerebellumBridge = {
             this.pyodide = await loadPyodide();
             console.log('[CerebellumBridge] Pyodide loaded.');
 
-            const code = await (await fetch('/iPython/cerebellumDataCore.py')).text();
+            const code = await (await fetch('iPython/cerebellumDataCore.py')).text();
             await this.pyodide.runPythonAsync(code);
 
             // Load Parietal Lobe at init too
-            const angular = await (await fetch('/iPython/NovaAngularGyrus.py')).text();
+            const angular = await (await fetch('iPython/NovaAngularGyrus.py')).text();
             await this.pyodide.runPythonAsync(angular);
             this._gyrusLoaded = true;
 
             // Load Parietal Lobe at init too
-            const parietal = await (await fetch('/iPython/NovaParietalLobe.py')).text();
+            const parietal = await (await fetch('iPython/NovaParietalLobe.py')).text();
             await this.pyodide.runPythonAsync(parietal);
             this._parietalLoaded = true;
 
             // Load Arcuate Fasciculus grammar tables
             const fasciculus = await (
-                await fetch('/iPython/NovaArcuateFasciculusDataCore.py')
+                await fetch('iPython/NovaArcuateFasciculusDataCore.py')
             ).text();
             await this.pyodide.runPythonAsync(fasciculus);
             this._fasciculusLoaded = true;
             console.log('[CerebellumBridge] Fasciculus grammar tables loaded.');
             // Load Wernicke semantic memory (domain tables + cache)
             const wernickeData = await (
-                await fetch('/iPython/NovaWernickeDataCore.py')
+                await fetch('iPython/NovaWernickeDataCore.py')
             ).text();
             await this.pyodide.runPythonAsync(wernickeData);
             this._wernickeDataLoaded = true;
@@ -40,7 +40,7 @@ window.CerebellumBridge = {
 
             // Load Broca production templates
             const brocaData = await (
-                await fetch('/iPython/NovaBrocaDataCore.py')
+                await fetch('iPython/NovaBrocaDataCore.py')
             ).text();
             await this.pyodide.runPythonAsync(brocaData);
             this._brocaDataLoaded = true;
@@ -60,7 +60,7 @@ window.CerebellumBridge = {
         }
         try {
             if (!this._gyrusLoaded) {
-                const code = await (await fetch('/iPython/NovaAngularGyrus.py')).text();
+                const code = await (await fetch('iPython/NovaAngularGyrus.py')).text();
                 await this.pyodide.runPythonAsync(code);
                 this._gyrusLoaded = true;
             }
@@ -83,7 +83,7 @@ window.CerebellumBridge = {
         if (!this.pyodide) return null;
         try {
             if (!this._parietalLoaded) {
-                const code = await (await fetch('/iPython/NovaParietalLobe.py')).text();
+                const code = await (await fetch('iPython/NovaParietalLobe.py')).text();
                 await this.pyodide.runPythonAsync(code);
                 this._parietalLoaded = true;
             }
@@ -106,7 +106,7 @@ window.CerebellumBridge = {
             // Load file if not already loaded
             if (!this._fasciculusLoaded) {
                 const code = await (
-                    await fetch('/iPython/NovaArcuateFasciculusDataCore.py')
+                    await fetch('iPython/NovaArcuateFasciculusDataCore.py')
                 ).text();
                 await this.pyodide.runPythonAsync(code);
                 this._fasciculusLoaded = true;
@@ -141,7 +141,7 @@ window.CerebellumBridge = {
             // Ensure Wernicke data is loaded (dependency)
             if (!this._wernickeDataLoaded) {
                 const code = await (
-                    await fetch('/iPython/NovaWernickeDataCore.py')
+                    await fetch('iPython/NovaWernickeDataCore.py')
                 ).text();
                 await this.pyodide.runPythonAsync(code);
                 this._wernickeDataLoaded = true;
@@ -150,7 +150,7 @@ window.CerebellumBridge = {
             // Ensure Broca data is loaded
             if (!this._brocaDataLoaded) {
                 const code = await (
-                    await fetch('/iPython/NovaBrocaDataCore.py')
+                    await fetch('iPython/NovaBrocaDataCore.py')
                 ).text();
                 await this.pyodide.runPythonAsync(code);
                 this._brocaDataLoaded = true;

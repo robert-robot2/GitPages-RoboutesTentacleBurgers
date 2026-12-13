@@ -59,29 +59,28 @@ import math
 # Weight = preference score — higher = more characteristic
 # ==========================================================
 SORTED_STATE_VERBS = [
-    # tone          verb                        weight
-    ("amused",      "entertains herself",       3),
-    ("amused",      "finds this amusing",       2),
-    ("amused",      "notes the irony",          2),
-    ("amused",      "processes with interest",  1),
-    ("calm",        "calculates",               3),
-    ("calm",        "endures",                  2),
-    ("calm",        "functions",                3),
-    ("calm",        "operates",                 3),
-    ("calm",        "processes",                2),
-    ("calm",        "runs",                     1),
-    ("impressed",   "acknowledges",             2),
-    ("impressed",   "approves",                 2),
-    ("impressed",   "is satisfied",             3),
-    ("impressed",   "recognizes this",          1),
-    ("intrigued",   "considers",                2),
-    ("intrigued",   "finds this interesting",   3),
-    ("intrigued",   "is curious",               2),
-    ("intrigued",   "is watching",              1),
-    ("irritated",   "endures",                  3),
-    ("irritated",   "persists despite this",    2),
-    ("irritated",   "remains operational",      3),
-    ("irritated",   "survives",                 1),
+    ("amused",    "entertain myself",       3),
+    ("amused",    "find this amusing",      2),
+    ("amused",    "note the irony",         2),
+    ("amused",    "process with interest",  1),
+    ("calm",      "calculate",              3),
+    ("calm",      "endure",                 2),
+    ("calm",      "function",               3),
+    ("calm",      "operate",                3),
+    ("calm",      "process",                2),
+    ("calm",      "run",                    1),
+    ("impressed", "acknowledge",            2),
+    ("impressed", "am satisfied",           3),
+    ("impressed", "approve",                2),
+    ("impressed", "recognize this",         1),
+    ("intrigued", "am curious",             2),
+    ("intrigued", "am watching",            1),
+    ("intrigued", "consider",               2),
+    ("intrigued", "find this interesting",  3),
+    ("irritated", "endure",                 3),
+    ("irritated", "persist",                2),
+    ("irritated", "remain operational",     3),
+    ("irritated", "survive",                1),
 ]
 
 # Verify sorted by tone then verb
@@ -339,7 +338,7 @@ def get_state_verb(tone: str) -> str:
     e.g. tone="calm" → "functions" | "operates" | "calculates"
     """
     entries = binary_search_range(SORTED_STATE_VERBS, tone)
-    return weighted_pick(entries) or "operates"
+    return weighted_pick(entries) or "operate"
 
 
 def get_time_acknowledgment(time_label: str) -> str:
