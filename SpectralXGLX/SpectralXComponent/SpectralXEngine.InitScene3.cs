@@ -817,7 +817,7 @@ namespace SpectralXGLX.SpectralXComponent
             TileMap.Init();
             _tileMapTexturesUploaded = false;
             _tilePBRUploaded = false;
-            _ = LoadLandscape();
+            _ = LoadLandscapeThenSnap();
 
 
 

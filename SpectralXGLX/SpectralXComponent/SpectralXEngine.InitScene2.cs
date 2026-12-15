@@ -224,7 +224,7 @@ namespace SpectralXGLX.SpectralXComponent
             Scene2.AddLight(_sunLight);
 
             // ── Scene 2 Light Gizmos ─────────────────────────────────────────────────────
-
+            
             // White point L1
             var scene2L1Gizmo = CreateGizmoFrom("S2_LightGizmo_L1", "LightBulb");
             scene2L1Gizmo.Position = scene2PointL1.Position;
@@ -1002,7 +1002,7 @@ namespace SpectralXGLX.SpectralXComponent
             TileMap.Init();
             _tileMapTexturesUploaded = false;
             _tilePBRUploaded = false;   // ← add this line
-            _ = LoadLandscape();
+            _ = LoadLandscapeThenSnap();
 
             // ── Spawn / Portal exclusion zones — prevent foliage blocking camera entry/exit ──
             _propScatter.RegisterFootprint(54f, -54f, 5f);   // camera spawn
@@ -1033,7 +1033,7 @@ namespace SpectralXGLX.SpectralXComponent
 
 
             // Scene 2 light cap test scene 4 still wont showlights correctly on tile map
-            foreach (var l in Scene2.Lights) l.Enabled = false;
+         //  foreach (var l in Scene2.Lights) l.Enabled = false;
 
 
         }

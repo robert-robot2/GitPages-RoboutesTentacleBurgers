@@ -14,6 +14,9 @@ namespace SpectralXGLX.SpectralXComponent
         public Vector3 SunDirection { get; private set; } = new Vector3(0f, 0f, -1f);
         public Vector3 SunColor { get; private set; } = new Vector3(1f, 1f, 1f);
         public float SunIntensity { get; private set; } = 1.0f;
+
+        public float SunIntensityScale { get; set; } = 0.8f;   // 1.0 = current brightness
+
         public Vector3 MoonDirection { get; private set; } = new Vector3(0f, 0f, 1f);
         public Vector3 MoonColor { get; private set; } = new Vector3(0.7f, 0.8f, 1.0f);
         public float MoonGlow { get; private set; } = 0f;
@@ -35,6 +38,11 @@ namespace SpectralXGLX.SpectralXComponent
         private float _rainbowFadeTime = 0f;
         private const float RainbowFadePeriod = 45f;
         public Vector3 AmbientColor { get; private set; } = new Vector3(0.3f, 0.3f, 0.35f);
+
+        public SpectralXSun()
+        {
+            Recompute();
+        }
 
         private void ComputeAmbient()
         {
@@ -205,7 +213,7 @@ namespace SpectralXGLX.SpectralXComponent
             int i1 = FindStopIndex(times, t1);
 
             SunColor = Vector3.Lerp(_stops[i0].Color, _stops[i1].Color, blend);
-            SunIntensity = Lerp(_stops[i0].Intensity, _stops[i1].Intensity, blend);
+            SunIntensity = Lerp(_stops[i0].Intensity, _stops[i1].Intensity, blend) * SunIntensityScale;
         }
 
 

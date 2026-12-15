@@ -498,6 +498,34 @@ namespace SpectralXGLX.SpectralXComponent
             if (!InBounds(x, y)) return 0f;
             return _tiles[TileIndex(x, y)].Height;
         }
+        // World XY -> terrain surface Z, matching the triangulation built in JS (buildChunkIndex)
+        public float SampleHeight(float worldX, float worldY)
+        {
+            if (_vertexHeights.Length == 0) return 0f;
+
+            float fx = Math.Clamp((worldX - GridOriginX) / TileSize, 0f, GridSize - 0.001f);
+            float fy = Math.Clamp((worldY - GridOriginY) / TileSize, 0f, GridSize - 0.001f);
+            int x0 = (int)fx, y0 = (int)fy;
+            float tx = fx - x0, ty = fy - y0;
+
+            float h00 = _vertexHeights[VertexIndex(x0, y0)];      // bl
+            float h10 = _vertexHeights[VertexIndex(x0 + 1, y0)];      // br
+            float h01 = _vertexHeights[VertexIndex(x0, y0 + 1)];  // tl
+            float h11 = _vertexHeights[VertexIndex(x0 + 1, y0 + 1)];  // tr
+
+            if (((x0 + y0) & 1) == 0)
+            {
+                // diagonal br-tl
+                return (tx + ty <= 1f)
+                    ? h00 + (h10 - h00) * tx + (h01 - h00) * ty
+                    : h11 + (h01 - h11) * (1f - tx) + (h10 - h11) * (1f - ty);
+            }
+            // diagonal bl-tr
+            return (tx >= ty)
+                ? h00 + (h10 - h00) * tx + (h11 - h10) * ty
+                : h00 + (h11 - h01) * tx + (h01 - h00) * ty;
+        }
+
 
         // ── Brush Iterator ────────────────────────────────────────────────────
         // Calls action for every tile within BrushSize radius of center

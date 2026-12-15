@@ -280,7 +280,7 @@ namespace SpectralXGLX.SpectralXComponent
             {
                 float cx = Lerp(minX, maxX, (float)_rng.NextDouble());
                 float cy = Lerp(minY, maxY, (float)_rng.NextDouble());
-                Console.WriteLine($"[Scatter] attempt pos: {cx:F1}, {cy:F1} blocked: {IsBlocked(cx, cy)}");
+               // Console.WriteLine($"[Scatter] attempt pos: {cx:F1}, {cy:F1} blocked: {IsBlocked(cx, cy)}");
                 if (!IsBlocked(cx, cy))
                 {
                     x = cx;

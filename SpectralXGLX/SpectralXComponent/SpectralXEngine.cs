@@ -1185,8 +1185,6 @@ namespace SpectralXGLX.SpectralXComponent
             Weather.Tick(delta, Camera);
         }
 
-        // Disabled for light and shadow tests
-
         /*
         private bool _lightsWereOnAtNight = true;  // force sync on first tick
                 
@@ -1204,13 +1202,9 @@ namespace SpectralXGLX.SpectralXComponent
             if (isNight == _lightsWereOnAtNight) return;
             _lightsWereOnAtNight = isNight;
 
-            // Error in this sytem fixed. for scene 2
+           
 
-            // But overall Adding scene 3 to this shouldnt cause a light miscast.
-
-            // adding scene 2 this requires the directiona light force light in active lights to get shadows to cast form objects, this is wrong.
-
-            var scenes = new[] { Scene2,Scene4, Scene5, Scene6, Scene7, Scene8, Scene9, Scene10, Scene11, Scene12, Scene13, Scene14 };
+            var scenes = new[] { Scene2,Scene3,Scene4, Scene5, Scene6, Scene7, Scene8, Scene9, Scene10, Scene11, Scene12, Scene13, Scene14 };
 
             foreach (var scene in scenes)
             {
@@ -1942,7 +1936,7 @@ namespace SpectralXGLX.SpectralXComponent
                 _lightRangesBuf[i] = l.Range;
                 _lightTypesBuf[i] = (int)l.Type;
                 _lightSpotsBuf[i] = l.SpotAngle;
-                _lightShadowsBuf[i] = l.CastsShadows;
+                _lightShadowsBuf[i] = l.CastsShadows && i < 8;
 
 
 
@@ -2419,7 +2413,7 @@ namespace SpectralXGLX.SpectralXComponent
 
             // No frustum data yet this frame (only computed for BWP scenes currently) —
             // fall back to sending everything unculled rather than dropping foliage.
-            bool haveFrustum = _frustumPlanes != null;
+            bool haveFrustum = _frustumPlanes != null && SceneID.IsBWPScene(ActiveScene);
 
             foreach (var g in _foliageGroups)
             {
@@ -2478,6 +2472,32 @@ namespace SpectralXGLX.SpectralXComponent
 
             return result;
         }
+
+        private const float FoliageFootprint = 0.5f;   // world units of footprint radius per 1.0 of scale
+
+        private void SnapFoliageToTerrain()
+        {
+            foreach (var g in _foliageGroups)
+                for (int i = 0; i < g.Count; i++)
+                {
+                    float x = g.Positions[i * 3], y = g.Positions[i * 3 + 1];
+                    float r = FoliageFootprint * g.Scales[i];
+
+                    float z = TileMap.SampleHeight(x, y);
+                    z = MathF.Min(z, TileMap.SampleHeight(x + r, y));
+                    z = MathF.Min(z, TileMap.SampleHeight(x - r, y));
+                    z = MathF.Min(z, TileMap.SampleHeight(x, y + r));
+                    z = MathF.Min(z, TileMap.SampleHeight(x, y - r));
+                    g.Positions[i * 3 + 2] = z;
+                }
+        }
+
+        private async Task LoadLandscapeThenSnap()
+        {
+            await LoadLandscape();
+            SnapFoliageToTerrain();
+        }
+
 
         private int _taaFrame = 0;
 
@@ -2566,6 +2586,7 @@ namespace SpectralXGLX.SpectralXComponent
             if (string.IsNullOrEmpty(base64)) return;
             TileMap.ImportHeightMapBytes(Convert.FromBase64String(base64));
             Console.WriteLine("[Engine] Height map imported");
+            SnapFoliageToTerrain();
         }
 
         public async Task ExportPaintMap()
@@ -2588,6 +2609,7 @@ namespace SpectralXGLX.SpectralXComponent
         public void LoadDefaultLandscape()
         {
             TileMap.LoadDefault();
+            SnapFoliageToTerrain();
         }
 
         public async Task LoadDefaultImportLandscape()
@@ -2609,6 +2631,7 @@ namespace SpectralXGLX.SpectralXComponent
                     result.Paint.Height);
 
             Console.WriteLine("[Engine] Default landscape loaded from assets");
+            SnapFoliageToTerrain();
         }
 
 
@@ -2677,9 +2700,11 @@ namespace SpectralXGLX.SpectralXComponent
         {
             _isMousePainting = false;
             TileMap.IsMousePainting = false;
+            if (ActiveScene == SceneID.SpectralXTown || ActiveScene == SceneID.Home)
+                SnapFoliageToTerrain();
         }
 
-  
+
         private void TryPaintAtScreen(float screenX, float screenY)
         {
             if (ActiveScene != SceneID.SpectralXTown && !SceneID.IsBWPScene(ActiveScene) && ActiveScene != SceneID.Home) return;

@@ -1945,7 +1945,13 @@ vec3 litAlbedo = albedo.rgb * baseLight + pointAlbedo * pointLight;
         return vbo;
     }
 
+    const FOLIAGE_SINK = -0.1;   // mesh-space units buried below the surface
 
+    function computeBaseZ(verts) {
+        let m = Infinity;
+        for (let i = 2; i < verts.length; i += 3) if (verts[i] < m) m = verts[i];
+        return isFinite(m) ? m : 0;
+    }
 
 
     function uploadAllFoliageInstances(gl, frame) {
@@ -1981,6 +1987,8 @@ vec3 litAlbedo = albedo.rgb * baseLight + pointAlbedo * pointLight;
             hasTex: gl.getUniformLocation(_foliageColorProgram, "uHasTexture"),
 
             lightCount: gl.getUniformLocation(_foliageColorProgram, "uLightCount"),
+            ambient: gl.getUniformLocation(_foliageColorProgram, "uAmbient"),
+            groundOffset: gl.getUniformLocation(_foliageColorProgram, "uGroundOffset"),
             lightPos: [],
             lightColor: [],
             lightDir: [],
@@ -2017,6 +2025,7 @@ vec3 litAlbedo = albedo.rgb * baseLight + pointAlbedo * pointLight;
             shadowTexture: gl.getUniformLocation(_foliageShadowProgram, "uShadowTexture"),
             shadowHasTexture: gl.getUniformLocation(_foliageShadowProgram, "uShadowHasTexture"),
             shadowAlphaThreshold: gl.getUniformLocation(_foliageShadowProgram, "uShadowAlphaThreshold"),
+            groundOffset: gl.getUniformLocation(_foliageShadowProgram, "uGroundOffset"),
         };
 
         console.log('[Foliage] Shaders compiled — color:', !!_foliageColorProgram,
@@ -2033,6 +2042,8 @@ vec3 litAlbedo = albedo.rgb * baseLight + pointAlbedo * pointLight;
         gl.uniformMatrix4fv(locs.view, false, frame.viewMatrix);
         gl.uniformMatrix4fv(locs.projection, false, frame.projMatrix);
         gl.uniform3f(locs.camPos, frame.camX, frame.camY, frame.camZ);
+        gl.uniform3f(locs.ambient, frame.ambientR ?? 0.3, frame.ambientG ?? 0.3, frame.ambientB ?? 0.3);
+
 
         gl.uniform1i(locs.lightCount, frame.lightCount);
         for (let i = 0; i < frame.lightCount; i++) {
@@ -2069,7 +2080,7 @@ vec3 litAlbedo = albedo.rgb * baseLight + pointAlbedo * pointLight;
                 console.warn('[Foliage] No mesh buffer for:', group.meshId);
                 continue;
             }
-
+            gl.uniform1f(locs.groundOffset, (buf.baseZ ?? 0) + FOLIAGE_SINK);
             const instVbo = _foliageInstanceVBOs[group.meshId];
             if (!instVbo) continue;
 
@@ -2166,7 +2177,7 @@ vec3 litAlbedo = albedo.rgb * baseLight + pointAlbedo * pointLight;
             }
          
 
-            gl.drawArraysInstanced(gl.TRIANGLES, 0, buf.vertCount, group.count);
+          //  gl.drawArraysInstanced(gl.TRIANGLES, 0, buf.vertCount, group.count);
 
             gl.vertexAttribDivisor(locs.instOffset, 0);
             gl.vertexAttribDivisor(locs.instScale, 0);
@@ -2188,9 +2199,9 @@ vec3 litAlbedo = albedo.rgb * baseLight + pointAlbedo * pointLight;
 
             const buf = _meshBuffers[group.meshId];
             if (!buf) continue;
-
+            gl.uniform1f(locs.groundOffset, (buf.baseZ ?? 0) + FOLIAGE_SINK);
             // Reuse the same instance VBO the color pass already uploaded this frame —
-            // renderFoliageColor must run before renderFoliageShadow each frame.
+      
             const instVbo = _foliageInstanceVBOs[group.meshId];
             if (!instVbo) continue;
 
@@ -2265,6 +2276,7 @@ in float aInstRotZ;    // rotation around Z (radians)
 
 uniform mat4 uView;
 uniform mat4 uProjection;
+uniform float uGroundOffset;
 
 out vec3 vNormal;
 out vec3 vWorldPos;
@@ -2282,7 +2294,7 @@ void main() {
         scaled.z
     );
     vec3 worldPos = rotated + aInstOffset;
-
+    worldPos.z -= uGroundOffset * aInstScale;
     vec3 rotatedNormal = vec3(
         aNormal.x * c - aNormal.y * s,
         aNormal.x * s + aNormal.y * c,
@@ -2320,6 +2332,8 @@ uniform vec4 uColor;
 uniform vec3 uCamPos;
 uniform sampler2D uTexture;
 uniform bool uHasTexture;
+uniform vec3 uAmbient;
+
 
 uniform sampler2D uShadowMap0;
 uniform mat4 uLightVP0;
@@ -2328,26 +2342,21 @@ uniform mat4 uLightVP0;
 out vec4 fragColor;
 
 float shadowFactor(vec3 normal, vec3 lightDir) {
-    vec4 shadowCoord = uLightVP0 * vec4(vWorldPos, 1.0);
-    vec3 proj = shadowCoord.xyz / shadowCoord.w;
-    proj = proj * 0.5 + 0.5;
-    if (proj.x < 0.0 || proj.x > 1.0 ||
-        proj.y < 0.0 || proj.y > 1.0 ||
-        proj.z > 1.0) return 1.0;
+    vec4 sc = uLightVP0 * vec4(vWorldPos, 1.0);
+    if (sc.w <= 0.0) return 1.0;
+    vec3 proj = sc.xyz / sc.w * 0.5 + 0.5;
+    if (proj.x < 0.0 || proj.x > 1.0 || proj.y < 0.0 || proj.y > 1.0 || proj.z > 1.0) return 1.0;
 
-    float currentDepth = proj.z;
     float cosTheta = clamp(dot(normal, lightDir), 0.0, 1.0);
-    float bias = mix(0.005, 0.001, cosTheta);
+    float bias = mix(0.005, 0.001, cosTheta) + 0.003;      // same as tile shader
+    vec2 texelSize = 1.0 / vec2(textureSize(uShadowMap0, 0));
 
     float shadow = 0.0;
-    vec2 texelSize = vec2(1.0 / 1024.0);
-    for (int x = -1; x <= 1; x++) {
+    for (int x = -1; x <= 1; x++)
         for (int y = -1; y <= 1; y++) {
-            float pcfDepth = texture(uShadowMap0,
-                proj.xy + vec2(float(x), float(y)) * texelSize).r;
-            shadow += currentDepth - bias > pcfDepth ? 0.0 : 1.0;
+            float d = texture(uShadowMap0, proj.xy + vec2(float(x), float(y)) * texelSize).r;
+            shadow += (proj.z - bias > d) ? 0.0 : 1.0;
         }
-    }
     return shadow / 9.0;
 }
 
@@ -2382,7 +2391,7 @@ void main() {
         totalDiffuse += shadow * diff * uLightColor[i] * uLightIntensity[i] * attenuation;
     }
 
-    fragColor = vec4(totalDiffuse * baseColor.rgb, baseColor.a);
+   fragColor = vec4((uAmbient + totalDiffuse) * baseColor.rgb, baseColor.a);
 }
 `;
 
@@ -2400,7 +2409,7 @@ in float aInstScale;
 in float aInstRotZ;
 
 uniform mat4 uLightVP;
-
+uniform float uGroundOffset;
 out vec2 vTexCoord;
 
 void main() {
@@ -2414,7 +2423,7 @@ void main() {
         scaled.z
     );
     vec3 worldPos = rotated + aInstOffset;
-
+    worldPos.z -= uGroundOffset * aInstScale;
     vTexCoord = aTexCoord;
     gl_Position = uLightVP * vec4(worldPos, 1.0);
 }
@@ -2839,6 +2848,7 @@ void main() {
                 matBreaks: [],
                 matIndices: [],
                 materialColors: [],
+                baseZ: computeBaseZ(upload.vertices),
                 isUVSphere: true
             };
             return;
@@ -3116,6 +3126,7 @@ void main() {
             matTexLoaded: matTexLoaded,
             matBreaks: matBreaks,
             matIndices: matIndices,
+            baseZ: computeBaseZ(data.vertices),
             materialColors: materialColors || [] 
         };
 
@@ -3176,7 +3187,8 @@ void main() {
                 }
 
                 // ── Shadow render pass — active casting lights only ───────────────────
-                for (let li = 0; li < frame.lightCount; li++) {
+                const shadowCasters = Math.min(frame.lightCount, MAX_SHADOW_LIGHTS);
+                for (let li = 0; li < shadowCasters; li++) {
                     if (!frame.lightCastsShadows[li]) continue;
                     const lv = frame.lightVPs[li];
                     /*
